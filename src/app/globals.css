@@ -1,0 +1,65 @@
+/* Tailwind CSS Base */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-hex: #1a1a14;
+  --background-hex: #fdfbf7;
+}
+
+html {
+  font-size: 14px; /* Global scale reduction to 14px for a compact, professional look */
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* Recalibrated for the smaller root font size */
+}
+
+body {
+  @apply bg-paper text-stone-950 selection:bg-clay selection:text-white antialiased;
+  font-feature-settings: "ss01", "ss02", "cv01", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-serif tracking-tight leading-[0.9] text-stone-900;
+}
+
+.text-reveal {
+  @apply overflow-hidden;
+}
+
+.text-reveal span {
+  @apply inline-block;
+}
+
+.image-mask {
+  mask-image: radial-gradient(circle, black 50%, transparent 100%);
+  mask-size: 200% 200%;
+}
+
+@layer utilities {
+  .grain {
+    position: relative;
+  }
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  }
+
+  /* Unified Premium Background - Cleaner, Airy Alabaster */
+  .bg-aura-base {
+    background-color: #f9f9f7; /* Elegant Misty Alabaster */
+  }
+
+  /* Frosty Glass Effect */
+  .section-glass {
+    @apply bg-white/40 backdrop-blur-xl border-y border-stone-200/50;
+  }
+}
